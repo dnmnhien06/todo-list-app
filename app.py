@@ -33,4 +33,23 @@ def complete_task(task_index):
         print(f"Đã đánh dấu công việc '{tasks[index]['name']}' là hoàn thành.")
     else:
         print(f"Lỗi: Chỉ số công việc ({task_index}) không hợp lệ. Vui lòng kiểm tra danh sách.")
-   
+def delete_task(task_index):
+    """
+    Xóa một công việc khỏi danh sách tasks dựa trên chỉ số (index) của nó.
+    task_index được giả định là chỉ số 0-based.
+    """
+    if not tasks:
+        print("Danh sách công việc hiện đang trống.")
+        return
+
+    try:
+        deleted_task = tasks.pop(task_index)
+        print(f"Đã xóa công việc: '{deleted_task['name']}'")
+        
+    except IndexError:
+        # Xử lý trường hợp chỉ số không hợp lệ
+        # task_index sẽ được in ra để người dùng dễ dàng kiểm tra.
+        print(f"Lỗi: Chỉ số công việc ({task_index}) không hợp lệ.")
+    except Exception as e:
+        # Xử lý các lỗi tiềm ẩn khác
+        print(f"Đã xảy ra lỗi khi xóa công việc: {e}")
